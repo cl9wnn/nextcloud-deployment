@@ -13,3 +13,6 @@ authorized_key.json
 .ssh/
 *.pem
 *.key
+
+ansible/inventory.ini
+*.retry

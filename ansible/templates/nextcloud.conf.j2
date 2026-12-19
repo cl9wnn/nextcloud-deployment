@@ -1,0 +1,25 @@
+<VirtualHost *:80>
+    ServerName {{ nextcloud_domain }}
+    ServerAlias {{ ansible_host }}
+    DocumentRoot "{{ nextcloud_root }}"
+    DirectoryIndex index.php
+
+    <Directory "{{ nextcloud_root }}">
+        Require all granted
+        AllowOverride All
+        Options FollowSymLinks
+        AcceptPathInfo On
+
+        <FilesMatch "\.php$">
+            SetHandler application/x-httpd-php
+        </FilesMatch>
+
+        php_value memory_limit 512M
+        php_flag output_buffering Off
+    </Directory>
+
+    Alias /.well-known "{{ nextcloud_root }}/index.php/.well-known"
+    RewriteEngine On
+    RewriteRule "^/\.well-known/(caldav|carddav)/?$" "/remote.php/dav/" [R=301,L]
+    RewriteRule "^/\.well-known/(webfinger|nodeinfo)/?$" "/index.php/.well-known/$1" [PT,L]
+</VirtualHost>
