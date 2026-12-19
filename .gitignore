@@ -1,0 +1,15 @@
+.terraform/
+*.tfstate*
+.terraform.tfstate.lock.info
+*.tfvars
+*.tfvars.json
+*.tfplan
+crash.log
+crash.*.log
+
+.env
+.env.*
+authorized_key.json
+.ssh/
+*.pem
+*.key
