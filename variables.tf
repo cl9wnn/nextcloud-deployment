@@ -11,7 +11,7 @@ variable "zone" {
 }
 
 variable "student_number" {
-  description = "Две цифры NN из имени учебной DNS-зоны vvotNN."
+  description = "Две цифры NN из учебного домена vvotNN.itiscl.ru."
   type        = string
   nullable    = false
 

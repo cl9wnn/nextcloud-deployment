@@ -12,11 +12,11 @@ terraform {
 locals {
   folder_id       = var.folder_id
   zone            = var.zone
-  prefix          = local.dns_zone_name
+  prefix          = "vvot${var.student_number}"
   domain          = "files.${local.dns_zone_domain}"
   pub-key         = var.ssh_public_key_path
-  dns_zone_name   = "vvot${var.student_number}"
-  dns_zone_domain = "${local.dns_zone_name}.itiscl.ru"
+  dns_zone_name   = "ru-iticl-${local.prefix}"
+  dns_zone_domain = "${local.prefix}.itiscl.ru"
 }
 
 # Провайдер получает IAM-токен из YC_TOKEN.
